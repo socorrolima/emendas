@@ -3,12 +3,15 @@
   "numeroEmenda": "1234",
   "ano": 2025,
   "nomeAutor": "Fulano de Tal",
+  "autor": "Fulano de Tal",
   "tipoEmenda": "Individual",
+  "localidadeDoGasto": "BRASILIA - DF",
   "funcao": "Saude",
   "subfuncao": "Atencao Basica",
-  "programa": "Programa Saude para Todos",
-  "acao": "Estruturacao de Unidades de Saude",
   "valorEmpenhado": "1.500.000,00",
   "valorLiquidado": "1.200.000,00",
-  "valorPago": "1.000.000,00"
+  "valorPago": "1.000.000,00",
+  "valorRestoInscrito": "0,00",
+  "valorRestoCancelado": "0,00",
+  "valorRestoPago": "0,00"
 }

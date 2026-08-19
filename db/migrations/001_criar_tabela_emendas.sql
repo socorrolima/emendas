@@ -1,5 +1,9 @@
 -- Rodar no SQL Editor do Supabase (ou via `supabase db push` se usar a CLI).
 -- Migration numerada: qualquer mudanca de schema futura entra como 002_..., 003_..., nunca ALTER TABLE solto.
+--
+-- Colunas conferidas contra uma chamada real da API em 2026-08-19 (ver
+-- scripts/inspecionar_resposta.py). A API NAO devolve "programa" nem "acao"
+-- apesar de estarem na doc informal -- por isso nao entram aqui.
 
 create table if not exists emendas (
     id bigserial primary key,
@@ -8,13 +12,15 @@ create table if not exists emendas (
     ano integer not null,
     nome_autor text,
     tipo_emenda text,
+    localidade_do_gasto text,
     funcao text,
     subfuncao text,
-    programa text,
-    acao text,
     valor_empenhado numeric,
     valor_liquidado numeric,
     valor_pago numeric,
+    valor_resto_inscrito numeric,
+    valor_resto_cancelado numeric,
+    valor_resto_pago numeric,
     -- resposta crua da API, preservada por completo: protege contra campo que a gente
     -- ainda nao mapeou ou que a API renomeou entre versoes.
     dados_brutos jsonb not null,
@@ -25,6 +31,7 @@ create table if not exists emendas (
 create index if not exists idx_emendas_ano on emendas (ano);
 create index if not exists idx_emendas_autor on emendas (nome_autor);
 create index if not exists idx_emendas_funcao on emendas (funcao);
+create index if not exists idx_emendas_localidade on emendas (localidade_do_gasto);
 
 alter table emendas enable row level security;
 

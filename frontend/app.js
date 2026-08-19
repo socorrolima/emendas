@@ -24,9 +24,9 @@ function renderizarLinhas(registros) {
       <td>${emenda.ano ?? ""}</td>
       <td>${emenda.nome_autor ?? ""}</td>
       <td>${emenda.tipo_emenda ?? ""}</td>
+      <td>${emenda.localidade_do_gasto ?? ""}</td>
       <td>${emenda.funcao ?? ""}</td>
-      <td>${emenda.programa ?? ""}</td>
-      <td>${emenda.acao ?? ""}</td>
+      <td>${emenda.subfuncao ?? ""}</td>
       <td class="valor">${formatarMoeda(emenda.valor_empenhado)}</td>
       <td class="valor">${formatarMoeda(emenda.valor_pago)}</td>
     `;
@@ -43,10 +43,12 @@ async function buscarEmendas(cliente) {
   const autor = document.getElementById("filtro-autor").value.trim();
   const ano = document.getElementById("filtro-ano").value.trim();
   const funcao = document.getElementById("filtro-funcao").value.trim();
+  const localidade = document.getElementById("filtro-localidade").value.trim();
 
   if (autor) consulta = consulta.ilike("nome_autor", `%${autor}%`);
   if (ano) consulta = consulta.eq("ano", Number(ano));
   if (funcao) consulta = consulta.ilike("funcao", `%${funcao}%`);
+  if (localidade) consulta = consulta.ilike("localidade_do_gasto", `%${localidade}%`);
 
   const { data, error } = await consulta;
 

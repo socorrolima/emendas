@@ -19,6 +19,7 @@ def test_mapear_emenda_campos_basicos():
     assert resultado["ano"] == 2025
     assert resultado["nome_autor"] == "Fulano de Tal"
     assert resultado["funcao"] == "Saude"
+    assert resultado["localidade_do_gasto"] == "BRASILIA - DF"
 
 
 def test_mapear_emenda_converte_valor_formato_br():
