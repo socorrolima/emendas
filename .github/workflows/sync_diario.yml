@@ -1,0 +1,27 @@
+name: Sync diario de emendas
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # 06:17 UTC ~ 03:17 no horario de Brasilia; fora de hora cheia pra evitar
+    # concorrencia com outros jobs agendados na infra da GitHub.
+    - cron: "17 6 * * *"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Rodar sync diario
+        env:
+          PORTAL_TRANSPARENCIA_TOKEN: ${{ secrets.PORTAL_TRANSPARENCIA_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python -m etl.sync_diario

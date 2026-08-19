@@ -1,0 +1,14 @@
+{
+  "codigoEmenda": "202512340001",
+  "numeroEmenda": "1234",
+  "ano": 2025,
+  "nomeAutor": "Fulano de Tal",
+  "tipoEmenda": "Individual",
+  "funcao": "Saude",
+  "subfuncao": "Atencao Basica",
+  "programa": "Programa Saude para Todos",
+  "acao": "Estruturacao de Unidades de Saude",
+  "valorEmpenhado": "1.500.000,00",
+  "valorLiquidado": "1.200.000,00",
+  "valorPago": "1.000.000,00"
+}

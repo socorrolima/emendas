@@ -1,0 +1,26 @@
+name: Backfill historico de emendas
+
+# Disparo manual: e uma carga pesada (todos os anos, todos os municipios/UFs),
+# nao deve rodar sozinha por acidente num schedule.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Rodar backfill
+        env:
+          PORTAL_TRANSPARENCIA_TOKEN: ${{ secrets.PORTAL_TRANSPARENCIA_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ANO_INICIO: ${{ vars.ANO_INICIO }}
+        run: python -m etl.backfill

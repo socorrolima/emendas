@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emendas Parlamentares</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Emendas Parlamentares</h1>
+
+  <div class="filtros">
+    <input id="filtro-autor" type="text" placeholder="Autor..." />
+    <input id="filtro-ano" type="number" placeholder="Ano" />
+    <input id="filtro-funcao" type="text" placeholder="Funcao..." />
+    <button id="botao-buscar">Buscar</button>
+  </div>
+
+  <p id="estado" class="estado"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ano</th>
+        <th>Autor</th>
+        <th>Tipo</th>
+        <th>Funcao</th>
+        <th>Programa</th>
+        <th>Acao</th>
+        <th class="valor">Empenhado</th>
+        <th class="valor">Pago</th>
+      </tr>
+    </thead>
+    <tbody id="corpo-tabela"></tbody>
+  </table>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
