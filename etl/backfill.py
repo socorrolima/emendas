@@ -2,10 +2,10 @@
 
 Uso: python -m etl.backfill
 
-Um erro numa pagina/ano especifico NAO derruba o backfill inteiro (uma carga
-historica de varios anos e cara demais pra reiniciar do zero por causa de uma
-pagina ruim) -- mas todo erro e logado com o contexto (ano) e o script termina
-com exit code 1 se algo falhou, pra nunca sumir em silencio.
+Um erro num ano especifico NAO derruba o backfill inteiro (uma carga
+historica de varios anos e cara demais pra reiniciar do zero por causa de um
+ano ruim) -- mas todo erro e logado com traceback e contexto (ano), e o
+script termina com exit code 1 se algo falhou, pra nunca sumir em silencio.
 """
 import datetime
 import logging
@@ -13,7 +13,7 @@ import sys
 
 from etl.config import Config
 from etl.mapeamento import mapear_emenda
-from etl.portal_transparencia_client import ClientePortalTransparencia, ErroApiPortalTransparencia
+from etl.portal_transparencia_client import ClientePortalTransparencia
 from etl.supabase_repo import RepositorioEmendas
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -36,10 +36,10 @@ def rodar_backfill() -> bool:
         try:
             brutos = list(cliente.iterar_emendas(ano=ano))
             registros = [mapear_emenda(bruto) for bruto in brutos]
-            repositorio.upsert_lote(registros)
+            repositorio.substituir_ano(ano, registros)
             logger.info("Ano %s: %s emendas importadas", ano, len(registros))
-        except (ErroApiPortalTransparencia, ValueError) as erro:
-            logger.error("Falha ao importar o ano %s: %s", ano, erro)
+        except Exception:
+            logger.exception("Falha ao importar o ano %s", ano)
             anos_com_erro.append(ano)
 
     if anos_com_erro:

@@ -9,7 +9,7 @@ import sys
 
 from etl.config import Config
 from etl.mapeamento import mapear_emenda
-from etl.portal_transparencia_client import ClientePortalTransparencia, ErroApiPortalTransparencia
+from etl.portal_transparencia_client import ClientePortalTransparencia
 from etl.supabase_repo import RepositorioEmendas
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -28,11 +28,11 @@ def rodar_sync_diario() -> bool:
     try:
         brutos = list(cliente.iterar_emendas(ano=ano_atual))
         registros = [mapear_emenda(bruto) for bruto in brutos]
-        repositorio.upsert_lote(registros)
+        repositorio.substituir_ano(ano_atual, registros)
         logger.info("Sync diario: %s emendas de %s atualizadas", len(registros), ano_atual)
         return True
-    except (ErroApiPortalTransparencia, ValueError) as erro:
-        logger.error("Falha no sync diario: %s", erro)
+    except Exception:
+        logger.exception("Falha no sync diario")
         return False
 
 
